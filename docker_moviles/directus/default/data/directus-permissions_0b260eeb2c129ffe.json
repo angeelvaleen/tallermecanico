@@ -1009,6 +1009,114 @@
       "policy": "b809c4a1-b19d-4553-a3d4-cb98592fd8ad",
       "presets": null,
       "validation": null
+    },
+    {
+      "action": "create",
+      "collection": "directus_files",
+      "fields": [
+        "*"
+      ],
+      "id": 197,
+      "permissions": null,
+      "policy": "7ac29d7a-5c9f-4dfc-999a-1a16cad9be38",
+      "presets": {
+        "uploaded_by": "$CURRENT_USER"
+      },
+      "validation": {
+        "_and": [
+          {
+            "uploaded_by": {
+              "_eq": "$CURRENT_USER"
+            }
+          },
+          {
+            "type": {
+              "_in": [
+                "image/jpeg",
+                "image/png",
+                "image/webp",
+                "image/heic",
+                "image/heif"
+              ]
+            }
+          },
+          {
+            "filesize": {
+              "_lte": 10485760
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": "read",
+      "collection": "directus_files",
+      "fields": [
+        "*"
+      ],
+      "id": 198,
+      "permissions": {
+        "uploaded_by": {
+          "_eq": "$CURRENT_USER"
+        }
+      },
+      "policy": "7ac29d7a-5c9f-4dfc-999a-1a16cad9be38",
+      "presets": null,
+      "validation": null
+    },
+    {
+      "action": "create",
+      "collection": "directus_files",
+      "fields": [
+        "*"
+      ],
+      "id": 199,
+      "permissions": null,
+      "policy": "b90f5e38-cb4b-4664-8af7-607b96340b18",
+      "presets": {
+        "uploaded_by": "$CURRENT_USER"
+      },
+      "validation": {
+        "_and": [
+          {
+            "uploaded_by": {
+              "_eq": "$CURRENT_USER"
+            }
+          },
+          {
+            "type": {
+              "_in": [
+                "image/jpeg",
+                "image/png",
+                "image/webp",
+                "image/heic",
+                "image/heif"
+              ]
+            }
+          },
+          {
+            "filesize": {
+              "_lte": 10485760
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": "read",
+      "collection": "directus_files",
+      "fields": [
+        "*"
+      ],
+      "id": 200,
+      "permissions": {
+        "uploaded_by": {
+          "_eq": "$CURRENT_USER"
+        }
+      },
+      "policy": "b90f5e38-cb4b-4664-8af7-607b96340b18",
+      "presets": null,
+      "validation": null
     }
   ]
 }

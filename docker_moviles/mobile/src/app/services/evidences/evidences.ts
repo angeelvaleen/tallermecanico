@@ -108,9 +108,7 @@ export class EvidenceServices {
       });
     }
 
-    const token = this.authService.getAccessToken();
-
-    if (!token) {
+    if (!this.authService.getAccessToken()) {
       return defer(() => {
         throw new Error("La sesión expiró. Vuelve a iniciar sesión.");
       });
@@ -121,14 +119,9 @@ export class EvidenceServices {
 
       body.append("file", file);
 
-      const uploaded = await axios.post<{ data: { id: string } }>(
-        environment.authUrl + "/files",
+      const uploaded = await this.authService.client.post<{ data: { id: string } }>(
+        "/files",
         body,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
       );
 
       const fileId = uploaded.data.data.id;
@@ -151,7 +144,7 @@ export class EvidenceServices {
         // error de red la evidencia pudo haberse creado y borrar el archivo
         // dejaria una evidencia sin imagen.
         if (error?.response) {
-          await this.removeUploadedFile(fileId, token);
+          await this.removeUploadedFile(fileId);
         }
 
         const detail =
@@ -169,13 +162,9 @@ export class EvidenceServices {
   // Borra unicamente el archivo creado por esta misma operacion fallida.
   // Nunca se llama con ids anteriores. Es best-effort: si el rol no tiene
   // permiso de borrado, el archivo queda identificado en el mensaje de error.
-  private async removeUploadedFile(fileId: string, token: string): Promise<void> {
+  private async removeUploadedFile(fileId: string): Promise<void> {
     try {
-      await axios.delete(environment.authUrl + "/files/" + fileId, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      await this.authService.client.delete("/files/" + fileId);
     } catch {
       // Sin permiso de borrado o sin conexion: se conserva el error original.
     }

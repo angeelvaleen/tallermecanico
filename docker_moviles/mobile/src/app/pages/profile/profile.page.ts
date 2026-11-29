@@ -21,7 +21,7 @@ import { AuthService, ProfileUpdate, User } from 'src/app/services/auth/auth';
 // ==========================================
 
 const AVATAR_MAX_BYTES = 5 * 1024 * 1024;
-const AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const AVATAR_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
 @Component({
   selector: 'app-profile',
@@ -68,11 +68,10 @@ export class ProfilePage implements OnInit, OnDestroy {
     return this.auth.canByRole(['Administrator']);
   }
 
-  // Subir o cambiar la foto exige crear archivos en Directus. El rol client
-  // solo tiene lectura, asi que se oculta el selector y se conserva la
-  // visualizacion y la opcion de quitar la foto.
+  // La carga usa una ruta de perfil autenticada que valida el usuario y
+  // crea únicamente su archivo de avatar; no requiere permiso global files:create.
   get canUploadPhoto(): boolean {
-    return this.auth.can('directus_files', 'create');
+    return this.auth.canByRole(['Administrator', 'mechanic', 'assistant', 'client']);
   }
 
   async logout(): Promise<void> {

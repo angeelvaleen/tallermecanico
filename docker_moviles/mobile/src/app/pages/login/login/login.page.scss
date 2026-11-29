@@ -1,177 +1,80 @@
-/* Login con fondo del taller y tarjeta de acceso */
+ion-content.login-page { --background: #0f172a; }
 
-ion-content.login-page {
-  --background: var(--ion-color-primary);
-}
-
-.login-wrapper {
-  min-height: 100%;
-  background: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.9)),
-    url('/assets/images/login-background.png') center / cover no-repeat;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+.login-layout {
   box-sizing: border-box;
+  min-height: 100%;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(380px, 0.85fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  padding: clamp(24px, 5vw, 72px);
+  background: #0f172a;
 }
 
+.login-visual, .login-panel { display: grid; place-items: center; min-width: 0; }
+.login-visual img { display: block; width: 100%; max-height: 78dvh; object-fit: contain; }
 .login-card {
-  width: 100%;
-  max-width: 380px;
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 28px 24px 24px;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.3);
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  padding: 30px clamp(22px, 3vw, 36px) 26px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0,0,0,.3);
   text-align: center;
 }
 
-.login-logo {
-  display: block;
-  width: 112px;
-  height: 112px;
-  margin: 0 auto 12px;
-  border-radius: 18px;
-}
-
-.login-title {
-  margin: 0;
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--ion-color-primary);
-}
-
-.login-subtitle {
-  margin: 4px 0 20px;
-  font-size: 0.85rem;
-  color: #64748B;
-}
-
-.login-card form {
-  text-align: left;
-}
-
+.login-logo { display: block; width: 88px; height: 88px; margin: 0 auto 12px; border-radius: 16px; object-fit: contain; }
+.login-title { margin: 0; color: var(--ion-color-primary); font-size: 1.45rem; font-weight: 700; }
+.login-subtitle { margin: 5px 0 22px; color: #64748b; font-size: .9rem; }
+.login-card form { text-align: left; }
 .login-card ion-input {
-  --background: #F1F5F9;
-  --padding-start: 12px;
-  --padding-end: 12px;
-  border-radius: 10px;
+  --background: #f1f5f9;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  min-height: 52px;
   margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  font-size: 1rem;
+}
+.login-card ion-note { display: block; margin: -4px 0 10px; font-size: .8rem; }
+.login-card ion-button { height: 48px; margin-top: 4px; --border-radius: 11px; font-weight: 700; }
+.login-register { margin: 18px 0 0; color: #64748b; font-size: .9rem; }
+.login-register a { color: var(--ion-color-secondary); font-weight: 700; text-decoration: none; }
+
+@media (max-width: 899px) {
+  .login-layout { grid-template-columns: minmax(0,1fr); align-content: start; gap: 0; padding: 0 18px max(18px,env(safe-area-inset-bottom)); }
+  .login-visual { height: clamp(190px,34vh,330px); margin: 0 -18px; overflow: hidden; background: #0f172a; }
+  .login-visual img { height: 100%; max-height: none; object-fit: cover; object-position: center 48%; -webkit-mask-image: linear-gradient(#000 78%,transparent); mask-image: linear-gradient(#000 78%,transparent); }
+  .login-panel { margin-top: -18px; }
+  .login-card { width: min(100%,500px); padding: 24px clamp(20px,5vw,32px) 22px; }
 }
 
-.login-card ion-note {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 0.8rem;
+@media (max-width: 480px) {
+  .login-layout { padding-inline: 14px; }
+  .login-visual { height: clamp(170px,28vh,240px); margin-inline: -14px; }
+  .login-card { padding: 20px 18px 18px; border-radius: 20px; }
+  .login-logo { width: 72px; height: 72px; margin-bottom: 8px; }
+  .login-title { font-size: 1.3rem; }
+  .login-subtitle { margin-bottom: 16px; }
+  .login-card ion-input { min-height: 50px; margin-bottom: 10px; }
+  .login-card ion-button { height: 46px; }
+  .login-register { margin-top: 14px; }
 }
 
-.login-card ion-button {
-  height: 46px;
-  margin-top: 4px;
+@media (max-width: 899px) and (max-height: 500px) {
+  .login-visual { height: 128px; }
+  .login-card { padding-block: 14px; }
+  .login-logo { width: 54px; height: 54px; margin-bottom: 5px; }
+  .login-subtitle { margin-bottom: 10px; }
 }
 
-.login-register {
-  margin: 18px 0 0;
-  font-size: 0.85rem;
-  color: #64748B;
-}
-
-.login-register a {
-  color: var(--ion-color-secondary);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-@media (max-width: 767px) {
-  .login-wrapper {
-    position: relative;
-    isolation: isolate;
-    align-items: flex-start;
-    padding-block-start: calc(clamp(180px, 56.5vw, 300px) + 8px + env(safe-area-inset-top, 0px));
-    padding-block-end: max(14px, env(safe-area-inset-bottom, 0px));
-    padding-inline-start: max(14px, env(safe-area-inset-left, 0px));
-    padding-inline-end: max(14px, env(safe-area-inset-right, 0px));
-    background: #0f172a;
-  }
-
-  .login-wrapper::before {
-    content: '';
-    position: absolute;
-    z-index: 0;
-    inset: 0 0 auto;
-    width: 100%;
-    height: clamp(180px, 56.5vw, 300px);
-    background-image:
-      linear-gradient(180deg, rgba(7, 18, 35, 0.03) 0%, rgba(7, 18, 35, 0.06) 62%, #0f172a 100%),
-      url('/assets/images/login-background.png');
-    background-size: 100% 100%, cover;
-    background-position: center, center 48%;
-    background-repeat: no-repeat;
-    pointer-events: none;
-  }
-
-  .login-card {
-    position: relative;
-    z-index: 1;
-    box-sizing: border-box;
-    max-width: 420px;
-    min-width: 0;
-    padding: clamp(16px, 4.5vw, 20px) clamp(16px, 4.5vw, 20px) 16px;
-  }
-
-  .login-logo {
-    width: clamp(64px, 18vw, 76px);
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: contain;
-    margin-bottom: 7px;
-  }
-
-  .login-title {
-    font-size: clamp(1.15rem, 5vw, 1.3rem);
-  }
-
-  .login-card ion-input {
-    min-width: 0;
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-
-  .login-subtitle {
-    margin-bottom: 12px;
-  }
-
-  .login-card ion-note {
-    margin-bottom: 5px;
-    font-size: 0.75rem;
-  }
-
-  .login-card ion-button {
-    height: 42px;
-    margin-top: 2px;
-  }
-
-  .login-register {
-    margin-top: 10px;
-  }
-}
-
-@media (max-width: 767px) and (orientation: landscape) {
-  .login-wrapper {
-    padding-block-start: calc(clamp(180px, 48vw, 320px) + 8px + env(safe-area-inset-top, 0px));
-  }
-
-  .login-wrapper::before {
-    height: clamp(180px, 48vw, 320px);
-    background-position: center, center 50%;
-  }
-
-  .login-card {
-    max-width: 500px;
-    padding-block: 12px;
-  }
-
-  .login-logo {
-    width: 56px;
-    margin-bottom: 5px;
-  }
+@media (min-width: 1120px) {
+  .login-layout { max-width: 1680px; margin-inline: auto; grid-template-columns: minmax(0, 1fr) minmax(400px, 460px); gap: clamp(32px, 3vw, 48px); }
+  .login-visual { aspect-ratio: 16 / 9; border-radius: 24px; }
+  .login-visual img { height: 100%; max-height: none; object-fit: contain; object-position: center; border-radius: inherit; }
+  .login-card { width: min(100%, 460px); padding: 40px; }
+  .login-card ion-input:focus-within { border-color: var(--ion-color-secondary); }
 }

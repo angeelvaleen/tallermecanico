@@ -4,6 +4,9 @@
   "description": "Edicion del perfil propio (campos permitidos) para VEXORA",
   "type": "module",
   "main": "index.js",
+  "dependencies": {
+    "busboy": "^1.6.0"
+  },
   "directus:extension": {
     "type": "endpoint",
     "path": "index.js",

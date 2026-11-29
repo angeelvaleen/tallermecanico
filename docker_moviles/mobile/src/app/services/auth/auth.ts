@@ -194,7 +194,7 @@ export class AuthService {
     body.append('file', file);
 
     const response = await this.client.post<{ data: { id: string } }>(
-      '/files',
+      '/vexora-profile/avatar',
       body
     );
 
