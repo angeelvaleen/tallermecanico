@@ -55,5 +55,23 @@
       </ion-list>
     </ion-content>
   </ion-menu>
-  <ion-router-outlet id="main"></ion-router-outlet>
+  <div class="app-shell">
+    <ion-router-outlet id="main"></ion-router-outlet>
+
+    <ion-footer *ngIf="showBottomNavigation" class="bottom-navigation">
+      <ion-tab-bar>
+        <ion-tab-button
+          *ngFor="let tab of tabs"
+          [attr.tab]="tab.tab"
+          [disabled]="formNavigationLocked"
+          [attr.aria-disabled]="formNavigationLocked"
+          [class.tab-active]="isActive(tab)"
+          (click)="navigateToTab($event, tab)"
+        >
+          <ion-icon [name]="tab.icon"></ion-icon>
+          <ion-label>{{ tab.label }}</ion-label>
+        </ion-tab-button>
+      </ion-tab-bar>
+    </ion-footer>
+  </div>
 </ion-app>
