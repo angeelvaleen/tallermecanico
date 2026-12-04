@@ -138,7 +138,6 @@ export class AppComponent {
     this.formNavigationLocked =
       segments.includes("form") ||
       segments.includes("confirm") ||
-      segments.includes("register") ||
-      segments.includes("profile");
+      segments.includes("register");
   }
 }

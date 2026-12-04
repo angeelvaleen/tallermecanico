@@ -1433,3 +1433,7 @@ Responsable: OpenCode. Alcance autorizado por el usuario: recuperar el VEXORA or
 - Sin reescritura de historial ni `push --force`. Se conservan los 55 commits de `carrilloedgar408@gmail.com` y los 7 de `valencialopez046@gmail.com`; 0 commits con committer distinto del autor.
 - `397339b` sigue atribuido a `EddyDS23` en la API de GitHub; las ramas `develop` y `feature/guard` permanecen en el remoto.
 - Commits de cierre preparados con la identidad real del proyecto (`Angel Valencia <valencialopez046@gmail.com>`).
+
+## Navegación inferior desde Perfil (2026-12-03)
+- Se corrigió `mobile/src/app/app.component.ts`: la ruta `profile` ya no activa `formNavigationLocked`; el bloqueo permanece en rutas `form`, `confirm` y `register`.
+- `npm run build` completado. `git diff --check` sin errores. La prueba táctil autenticada queda pendiente porque la sesión del navegador estaba cerrada.
